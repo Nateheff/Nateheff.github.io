@@ -35,7 +35,7 @@ To calculate these, we pass each example (from the GSM8K dataset) through the mo
 
 ## Results
 
-[https://nateheff.github.io/huginn-token-convergence/population_convergence.png]
+![](https://nateheff.github.io/huginn-token-convergence/population_convergence.png)
 
 *Figure 1: Population convergence ([vector PDF](https://nateheff.github.io/huginn-token-convergence/population_convergence.pdf)). "Fraction confirmed settled" is the proportion of hidden states that "settled" (coda output predicts the eventual chosen output token as the top token and doesn't change, and hidden states don't change much after this point) for a single example. Cap is 64 loops.*
 
@@ -51,7 +51,7 @@ If we cannot confirm settling within the observation window, its true settling d
 
 **That 65 is a placeholder, not an observed convergence time.** This is why the plot says "capped settling score."
 
-[https://nateheff.github.io/huginn-token-convergence/roles_and_difficulty.png]
+![](https://nateheff.github.io/huginn-token-convergence/roles_and_difficulty.png)
 
 *Figure 2: Token roles and difficulty correlations ([vector PDF](https://nateheff.github.io/huginn-token-convergence/roles_and_difficulty.pdf)). Left: How settling point varies across different "types" of tokens in a response; each point is the mean of each category within a response. Right: Correlation between mean within-example settling score and different metrics. Surprisal (how unexpected is the generated/chosen token?) is measured as $\text{Surprisal}(T) = -\ln(\text{prob}(Y))$, where low surprisal means high predicted probability. Entropy (how spread out the whole next-token probability distribution is) averages the surprisal across all possible tokens weighted by their probability.*
 
@@ -59,10 +59,10 @@ If we cannot confirm settling within the observation window, its true settling d
 
 **[Inspect GSM8K 297 interactively →](https://nateheff.github.io/huginn-token-convergence/example_0297.html)**
 
-[https://nateheff.github.io/huginn-token-convergence/example_0297_heatmap.png]
+![](https://nateheff.github.io/huginn-token-convergence/example_0297_heatmap.png)
 
 *Figure 3: GSM8K 297 convergence heatmap ([vector PDF](https://nateheff.github.io/huginn-token-convergence/example_0297_heatmap.pdf)). Top: For each token in the output (~210 tokens), how each token's prediction distribution JS distance changes as recurrence increases. Middle: Say we have the output "The answer" and then the model predicts the next token to be "is", so now we have "The answer is". The model takes the embedding of "is", processes that position using the previous context, and after 64 recurrences produces a distribution over the next token ("96" in this example). The "prediction-position hidden state" for each token is the hidden state for "is" during the forward pass that predicts "96"; the distance is between each of those hidden states and the final loop-64 hidden state used to predict "96". Bottom: The hidden state of each token's own computation (the newest token) compared to its final-recurrence hidden state.*
 
-[https://nateheff.github.io/huginn-token-convergence/example_0297_trajectories.png]
+![](https://nateheff.github.io/huginn-token-convergence/example_0297_trajectories.png)
 
 *Figure 4: GSM8K 297 token trajectories ([vector PDF](https://nateheff.github.io/huginn-token-convergence/example_0297_trajectories.pdf)).*

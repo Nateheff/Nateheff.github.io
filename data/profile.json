@@ -1,0 +1,72 @@
+{
+  "name": "[Your Name]",
+  "handle": "[your-handle]",
+  "role": "Undergraduate Researcher · Applied Mathematics",
+  "affiliation": "University of Washington",
+  "location": "Seattle, WA",
+  "tagline": "[One-sentence research focus — e.g., Studying the mathematical foundations of deep learning, optimization, and generative models.]",
+  "avatar": "assets/avatar.jpg",
+  "email": "[your.netid@uw.edu]",
+  "links": {
+    "resume": "assets/resume.pdf",
+    "linkedin": "https://linkedin.com/in/[your-linkedin]",
+    "github": "https://github.com/[your-github]",
+    "scholar": "https://scholar.google.com/citations?user=[your-id]",
+    "twitter": "https://x.com/[your-handle]"
+  },
+  "about": {
+    "bio": [
+      "I am an undergraduate studying Applied Mathematics at the University of Washington, working toward a research career in artificial intelligence and machine learning. [Replace this paragraph with your background, current lab or advisor, and what excites you about ML research.]",
+      "[Add a second short paragraph about your current projects, mathematical tools you enjoy—such as stochastic processes, optimization, or information theory—or what you are looking for next, e.g., summer research internships or PhD applications.]"
+    ],
+    "interests": [
+      "[Research Interest 1 — e.g., Optimization & Learning Theory]",
+      "[Research Interest 2 — e.g., Generative Models & Diffusion]",
+      "[Research Interest 3 — e.g., Mechanistic Interpretability]",
+      "[Research Interest 4 — e.g., Scientific Machine Learning]"
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Applied Mathematics",
+        "institution": "University of Washington, Seattle",
+        "period": "[Start Year] – [Expected Grad Year]",
+        "details": "[Optional: Minor, honors, GPA, or relevant coursework such as AMATH 301, 401, 481, CSE 446, STAT 390]"
+      }
+    ],
+    "experience": [
+      {
+        "role": "[Undergraduate Research Assistant]",
+        "organization": "[Lab Name / Advisor Name], University of Washington",
+        "period": "[Month Year] – Present",
+        "details": "[1–2 sentences summarizing what you investigate, build, or prove in this role.]"
+      },
+      {
+        "role": "[Teaching Assistant / Grader / Intern]",
+        "organization": "[Department or Company]",
+        "period": "[Month Year] – [Month Year]",
+        "details": "[Brief description of responsibilities and impact.]"
+      }
+    ],
+    "awards": [
+      "[Year] · [Scholarship, Fellowship, or Dean's List — e.g., Mary Gates Research Scholarship]",
+      "[Year] · [Competition, Grant, or Honor]"
+    ]
+  },
+  "news": [
+    {
+      "date": "[Month Year]",
+      "text": "[Example: Released a new preprint on arXiv exploring ...]",
+      "tag": "Paper"
+    },
+    {
+      "date": "[Month Year]",
+      "text": "[Example: Joined [Lab Name] at UW as an undergraduate researcher advised by Prof. [Advisor].]",
+      "tag": "Milestone"
+    },
+    {
+      "date": "[Month Year]",
+      "text": "[Example: Published a new technical blog post on variational inference and score matching.]",
+      "tag": "Post"
+    }
+  ]
+}

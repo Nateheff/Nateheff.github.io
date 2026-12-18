@@ -1,5 +1,19 @@
 [
   {
+    "slug": "2026-12-huginn-token-convergence",
+    "file": "posts/2026-12-huginn-token-convergence.md",
+    "title": "Huginn Token Convergence Pilot: Interactive Results",
+    "date": "2026-12-17",
+    "readTime": "4 min read",
+    "tags": [
+      "Research",
+      "Huginn",
+      "Interpretability",
+      "Recurrent LLM"
+    ],
+    "summary": "Exploring how early predictive uncertainty relates to token settling across 64 recurrent loops on GSM8K."
+  },
+  {
     "slug": "2026-02-paper-reading-notes",
     "file": "posts/2026-02-paper-reading-notes.md",
     "title": "[Sample Post] Structured Notes for Reading ML Papers",

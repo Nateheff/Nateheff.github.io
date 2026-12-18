@@ -1,55 +1,59 @@
 {
-  "name": "[Your Name]",
+  "name": "Nathan Heffington",
   "handle": "[your-handle]",
   "role": "Undergraduate Researcher · Applied Mathematics",
   "affiliation": "University of Washington",
   "location": "Seattle, WA",
-  "tagline": "[One-sentence research focus — e.g., Studying the mathematical foundations of deep learning, optimization, and generative models.]",
+  "tagline": "Learning is crazy and it's pretty cool to build things that do it in different ways. ",
   "avatar": "assets/avatar.jpg",
-  "email": "[your.netid@uw.edu]",
+  "email": "nategk05@uw.edu",
   "links": {
     "resume": "assets/resume.pdf",
-    "linkedin": "https://linkedin.com/in/[your-linkedin]",
-    "github": "https://github.com/[your-github]",
-    "scholar": "https://scholar.google.com/citations?user=[your-id]",
-    "twitter": "https://x.com/[your-handle]"
+    "linkedin": "https://www.linkedin.com/in/nathan-heffington-/",
+    "github": "https://github.com/Nateheff",
+    "scholar": "https://scholar.google.com/citations?user=[your-id]"
   },
   "about": {
     "bio": [
-      "I am an undergraduate studying Applied Mathematics at the University of Washington, working toward a research career in artificial intelligence and machine learning. [Replace this paragraph with your background, current lab or advisor, and what excites you about ML research.]",
-      "[Add a second short paragraph about your current projects, mathematical tools you enjoy—such as stochastic processes, optimization, or information theory—or what you are looking for next, e.g., summer research internships or PhD applications.]"
+      "I am an undergraduate studying Applied Mathematics at the University of Washington. I'm interested in developing new architectures for foundational models in NLP, and exploring new activation functions, loss functions, and opimization methods. ]"
     ],
     "interests": [
-      "[Research Interest 1 — e.g., Optimization & Learning Theory]",
-      "[Research Interest 2 — e.g., Generative Models & Diffusion]",
-      "[Research Interest 3 — e.g., Mechanistic Interpretability]",
-      "[Research Interest 4 — e.g., Scientific Machine Learning]"
+      "Research Interest 1 — Archiectures, Layers, and Mathematical Methods for ML",
+      "Research Interest 2 — Recursive Self-Improvement",
+      "Research Interest 3 — Self-Supervised Learning in NLP (JEPA & SSRL)",
+      "Research Interest 4 — Dynamic Compute LLMs"
+      
     ],
     "education": [
       {
         "degree": "B.S. in Applied Mathematics",
         "institution": "University of Washington, Seattle",
-        "period": "[Start Year] – [Expected Grad Year]",
-        "details": "[Optional: Minor, honors, GPA, or relevant coursework such as AMATH 301, 401, 481, CSE 446, STAT 390]"
+        "period": "2023 – 2027",
+        "details": "GPA: 3.8 Relevant Coursework: Applied Linear Algebra (AMATH 352), Intro to Machine Learning (STAT 416), Neural Coding & Computation (AMATH 342)"
       }
     ],
     "experience": [
       {
-        "role": "[Undergraduate Research Assistant]",
-        "organization": "[Lab Name / Advisor Name], University of Washington",
-        "period": "[Month Year] – Present",
-        "details": "[1–2 sentences summarizing what you investigate, build, or prove in this role.]"
+        "role": "AI/ML Engineer Intern",
+        "organization": "Post-SI Server Validation, AMD",
+        "period": "June 2026 – September 2026",
+        "details": "Built 2 agentic systems: The first to create DOE experiment plans to save time and computational resources for CPU stress testing, the second to autonomously analyze CPU stress data and create predictive models of CPU stress, allowing engineers to design and run tests with 100% coverage (~45-55% before)."
       },
       {
-        "role": "[Teaching Assistant / Grader / Intern]",
-        "organization": "[Department or Company]",
-        "period": "[Month Year] – [Month Year]",
-        "details": "[Brief description of responsibilities and impact.]"
+        "role": "Undergraduate Researcher",
+        "organization": "Idea-to-Impact (I2I) - University of Washington, Stanford, PNNL",
+        "period": "January 2026 – June 2026",
+        "details": "Adapted state-of-the-art open-source codebases to perform autonomous Type 2 Diabetes research with the AI-READI dataset. Investigated failure modes in long-horizon scientific agents, including fabricated datasets, invalid code generation, and task drift."
+      },
+      {
+        "role": "Undergraduate Researcher",
+        "organization": "Raftery Laboratory - University of Washington",
+        "period": "January 2026 – June 2026",
+        "details": "Automated data-cleaning and restructuring pipelines for metabolomics datasets and conducted cross-dataset correlation and pathway analyses"
       }
     ],
     "awards": [
-      "[Year] · [Scholarship, Fellowship, or Dean's List — e.g., Mary Gates Research Scholarship]",
-      "[Year] · [Competition, Grant, or Honor]"
+      "2026 · AMD Splotlight Award"
     ]
   },
   "news": [

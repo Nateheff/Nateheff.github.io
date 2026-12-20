@@ -58,19 +58,19 @@
   },
   "news": [
     {
-      "date": "[Month Year]",
-      "text": "[Example: Released a new preprint on arXiv exploring ...]",
-      "tag": "Paper"
+      "date": "December 2027",
+      "text": "Released Huggin Token Convergence Pilot",
+      "tag": "Research Post"
     },
     {
-      "date": "[Month Year]",
-      "text": "[Example: Joined [Lab Name] at UW as an undergraduate researcher advised by Prof. [Advisor].]",
-      "tag": "Milestone"
+      "date": "August 2027",
+      "text": "Received AMD 2026 SpotLight Award & Maximum Performance Rating",
+      "tag": "Award"
     },
     {
-      "date": "[Month Year]",
-      "text": "[Example: Published a new technical blog post on variational inference and score matching.]",
-      "tag": "Post"
+      "date": "June 2027",
+      "text": "Began AI/ML Internship with AMD on Post-SI Server Validation Team",
+      "tag": "New Job"
     }
   ]
 }

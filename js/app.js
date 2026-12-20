@@ -105,24 +105,28 @@ function renderMathIn(container) {
 /* --------------------------------------------------------------------------
    Theme Toggle (Interactive Sun/Moon Pill)
    -------------------------------------------------------------------------- */
-function initThemeToggle() {
-  themeToggleBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
-    if (next === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    try {
-      localStorage.setItem("site-theme", next);
-    } catch (_) {}
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const next = isDark ? "light" : "dark";
+  if (next === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  try {
+    localStorage.setItem("site-theme", next);
+  } catch (_) {}
+}
 
-    // Micro-sparkle ring pulse
-    const burst = document.createElement("span");
-    burst.className = "sparkle-burst";
-    themeToggleBtn.appendChild(burst);
-    setTimeout(() => burst.remove(), 480);
+function initThemeToggle() {
+  themeToggleBtn.addEventListener("click", toggleTheme);
+
+  // Optional: press "d" anywhere outside inputs to toggle theme
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "d" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = document.activeElement?.tagName;
+      if (tag !== "INPUT" && tag !== "TEXTAREA") toggleTheme();
+    }
   });
 }
 

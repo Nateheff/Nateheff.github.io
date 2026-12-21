@@ -1,26 +1,15 @@
 [
   {
-    "slug": "2026-02-paper-reading-notes",
-    "file": "posts/2026-02-paper-reading-notes.md",
-    "title": "[Sample Post] Structured Notes for Reading ML Papers",
-    "date": "2026-02-04",
-    "readTime": "1 min read",
+    "slug": "Huggin Token Convergence Pilot",
+    "file": "posts/2026-12-huggin-token-convergence.md",
+    "title": "Interactive Huggin Token Convergence Pilot",
+    "date": "2026-12-17",
+    "readTime": "3 min read",
     "tags": [
       "Research",
-      "Notes"
+      "Post",
+      "Result"
     ],
-    "summary": "A lightweight template for publishing distilled paper breakdowns, open questions, and quick experiments."
-  },
-  {
-    "slug": "2026-01-welcome-and-math-notes",
-    "file": "posts/2026-01-welcome-and-math-notes.md",
-    "title": "[Sample Post] Writing Math & ML Notes in Markdown",
-    "date": "2026-01-15",
-    "readTime": "1 min read",
-    "tags": [
-      "Math",
-      "Guide"
-    ],
-    "summary": "A template post demonstrating clean typography, inline and display LaTeX equations via KaTeX, and syntax-formatted code blocks."
+    "summary": "An interactive display of Huggin-3.5b token convergence depth across 40 GSM-8K examples."
   }
 ]

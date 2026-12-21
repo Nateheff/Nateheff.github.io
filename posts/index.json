@@ -1,15 +1,16 @@
 [
   {
-    "slug": "Huggin Token Convergence Pilot",
-    "file": "posts/2026-12-huggin-token-convergence.md",
-    "title": "Interactive Huggin Token Convergence Pilot",
+    "slug": "2026-12-huginn-token-convergence",
+    "file": "posts/2026-12-huginn-token-convergence.md",
+    "title": "Huginn Token Convergence Pilot: Interactive Results",
     "date": "2026-12-17",
-    "readTime": "3 min read",
+    "readTime": "4 min read",
     "tags": [
       "Research",
-      "Post",
-      "Result"
+      "Huginn",
+      "Interpretability",
+      "Recurrent LLM"
     ],
-    "summary": "An interactive display of Huggin-3.5b token convergence depth across 40 GSM-8K examples."
+    "summary": "Exploring how early predictive uncertainty relates to token settling across 64 recurrent loops on GSM8K."
   }
 ]

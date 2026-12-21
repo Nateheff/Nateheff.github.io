@@ -1,16 +1,26 @@
 [
   {
-    "slug": "2026-12-huginn-token-convergence",
-    "file": "posts/2026-12-huginn-token-convergence.md",
-    "title": "Huginn Token Convergence Pilot: Interactive Results",
-    "date": "2026-12-17",
-    "readTime": "4 min read",
+    "slug": "2026-02-paper-reading-notes",
+    "file": "posts/2026-02-paper-reading-notes.md",
+    "title": "[Sample Post] Structured Notes for Reading ML Papers",
+    "date": "2026-02-04",
+    "readTime": "1 min read",
     "tags": [
       "Research",
-      "Huginn",
-      "Interpretability",
-      "Recurrent LLM"
+      "Notes"
     ],
-    "summary": "Exploring how early predictive uncertainty relates to token settling across 64 recurrent loops on GSM8K."
+    "summary": "A lightweight template for publishing distilled paper breakdowns, open questions, and quick experiments."
+  },
+  {
+    "slug": "2026-01-welcome-and-math-notes",
+    "file": "posts/2026-01-welcome-and-math-notes.md",
+    "title": "[Sample Post] Writing Math & ML Notes in Markdown",
+    "date": "2026-01-15",
+    "readTime": "1 min read",
+    "tags": [
+      "Math",
+      "Guide"
+    ],
+    "summary": "A template post demonstrating clean typography, inline and display LaTeX equations via KaTeX, and syntax-formatted code blocks."
   }
 ]

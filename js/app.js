@@ -1,14 +1,21 @@
 /**
  * Minimalist AI/ML Researcher Personal Website
- * Loads profile, research papers, and Markdown posts dynamically with zero build step.
+ * Zero-build static site supporting:
+ *   - data/profile.json        (personal details, links, bio, news)
+ *   - research/*.md + index    (Current Research blog-style write-ups)
+ *   - data/research.json       (Selected Research papers / preprints)
+ *   - posts/*.md + index       (Recent Writing blog posts)
+ * Empty sections are hidden automatically on both Home and Research pages.
  */
 
 const state = {
   profile: null,
+  researchNotes: [],
   papers: [],
   posts: [],
   activeTab: "home",
   activePostSlug: null,
+  activeResearchSlug: null,
   researchFilter: "All",
   researchQuery: "",
   postTag: "All",
@@ -83,7 +90,6 @@ function renderMarkdownSafe(mdText) {
   if (window.marked && typeof window.marked.parse === "function") {
     return window.marked.parse(body);
   }
-  // Minimal fallback if CDN is unavailable
   return body
     .split(/\n\s*\n/)
     .map((p) => `<p>${escapeHtml(p)}</p>`)
@@ -103,7 +109,7 @@ function renderMathIn(container) {
 }
 
 /* --------------------------------------------------------------------------
-   Theme Toggle (Interactive Sun/Moon Pill)
+   Minimalist Theme Toggle (Button + "D" Keyboard Shortcut)
    -------------------------------------------------------------------------- */
 function toggleTheme() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -120,8 +126,6 @@ function toggleTheme() {
 
 function initThemeToggle() {
   themeToggleBtn.addEventListener("click", toggleTheme);
-
-  // Optional: press "d" anywhere outside inputs to toggle theme
   document.addEventListener("keydown", (e) => {
     if (e.key === "d" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const tag = document.activeElement?.tagName;
@@ -142,8 +146,40 @@ const ICONS = {
 };
 
 /* --------------------------------------------------------------------------
-   Render Helpers
+   Card Renderers
    -------------------------------------------------------------------------- */
+function buildResearchNoteChips(links = {}) {
+  const chips = [];
+  if (links.project) chips.push(`<a class="chip-btn" href="${escapeHtml(links.project)}" target="_blank" rel="noopener">Interactive Report ↗</a>`);
+  if (links.code) chips.push(`<a class="chip-btn" href="${escapeHtml(links.code)}" target="_blank" rel="noopener">Code ↗</a>`);
+  if (links.arxiv) chips.push(`<a class="chip-btn" href="${escapeHtml(links.arxiv)}" target="_blank" rel="noopener">arXiv ↗</a>`);
+  if (links.pdf) chips.push(`<a class="chip-btn" href="${escapeHtml(links.pdf)}" target="_blank" rel="noopener">PDF ↗</a>`);
+  return chips;
+}
+
+function renderResearchNoteCard(note) {
+  const chips = buildResearchNoteChips(note.links);
+  const isActive = (note.status || "").toLowerCase() === "active";
+
+  return `
+    <article class="card research-note-card" data-open-research="${escapeHtml(note.slug)}" tabindex="0" role="button">
+      <div class="card-meta-row">
+        <span class="badge">
+          ${isActive ? '<span class="status-dot" aria-hidden="true"></span>' : ""}
+          ${escapeHtml(note.status || "Active")}
+        </span>
+        <span>${escapeHtml(note.date)}</span>
+        <span>·</span>
+        <span>${escapeHtml(note.readTime || "3 min read")}</span>
+        ${(note.tags || []).map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("")}
+      </div>
+      <h3 class="paper-title">${escapeHtml(note.title)}</h3>
+      <p class="paper-tldr" ${chips.length ? "" : 'style="margin-bottom:0"'}>${escapeHtml(note.summary || "")}</p>
+      ${chips.length ? `<div class="paper-actions">${chips.join("")}</div>` : ""}
+    </article>
+  `;
+}
+
 function renderPaperCard(paper) {
   const isOpen = state.openAbstracts.has(paper.id);
   const myName = (state.profile?.name || "").toLowerCase();
@@ -203,14 +239,82 @@ function renderPostCard(post) {
 }
 
 /* --------------------------------------------------------------------------
-   Views: Home, About, Research, Posts, Single Post
+   Views: Home, About, Research, Single Research Note, Posts, Single Post
    -------------------------------------------------------------------------- */
 function renderHome() {
   const p = state.profile;
-  const featured = state.papers.filter((item) => item.featured).slice(0, 2);
-  const shownPapers = featured.length ? featured : state.papers.slice(0, 2);
-  const latestPosts = state.posts.slice(0, 2);
   const initials = getInitials(p.name);
+
+  const featuredNotes = state.researchNotes.filter((item) => item.featured).slice(0, 2);
+  const shownCurrentResearch = featuredNotes.length ? featuredNotes : state.researchNotes.slice(0, 2);
+
+  const featuredPapers = state.papers.filter((item) => item.featured).slice(0, 2);
+  const shownSelectedResearch = featuredPapers.length ? featuredPapers : state.papers.slice(0, 2);
+
+  const recentWriting = state.posts.slice(0, 2);
+  const newsItems = p.news || [];
+
+  const newsSection = newsItems.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Recent Updates</h2>
+        </div>
+        <ul class="news-list">
+          ${newsItems
+            .map(
+              (item) => `
+            <li class="news-item">
+              <span class="news-date">${escapeHtml(item.date)}</span>
+              <span>
+                ${item.tag ? `<span class="news-tag">${escapeHtml(item.tag)}</span>` : ""}
+                ${escapeHtml(item.text)}
+              </span>
+            </li>`
+            )
+            .join("")}
+        </ul>
+      </section>`
+    : "";
+
+  const currentResearchSection = shownCurrentResearch.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Current Research</h2>
+          <button class="section-link" type="button" data-nav="research">View all →</button>
+        </div>
+        <div class="card-stack">
+          ${shownCurrentResearch.map(renderResearchNoteCard).join("")}
+        </div>
+      </section>`
+    : "";
+
+  const selectedResearchSection = shownSelectedResearch.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Selected Research</h2>
+          <button class="section-link" type="button" data-nav="research">View all →</button>
+        </div>
+        <div class="card-stack">
+          ${shownSelectedResearch.map(renderPaperCard).join("")}
+        </div>
+      </section>`
+    : "";
+
+  const recentWritingSection = recentWriting.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Recent Writing</h2>
+          <button class="section-link" type="button" data-nav="posts">All posts →</button>
+        </div>
+        <div class="card-stack">
+          ${recentWriting.map(renderPostCard).join("")}
+        </div>
+      </section>`
+    : "";
 
   appRoot.innerHTML = `
     <div class="view-fade">
@@ -251,45 +355,10 @@ function renderHome() {
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Recent Updates</h2>
-        </div>
-        <ul class="news-list">
-          ${(p.news || [])
-            .map(
-              (item) => `
-            <li class="news-item">
-              <span class="news-date">${escapeHtml(item.date)}</span>
-              <span>
-                ${item.tag ? `<span class="news-tag">${escapeHtml(item.tag)}</span>` : ""}
-                ${escapeHtml(item.text)}
-              </span>
-            </li>`
-            )
-            .join("")}
-        </ul>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Selected Research</h2>
-          <button class="section-link" type="button" data-nav="research">View all →</button>
-        </div>
-        <div class="card-stack">
-          ${shownPapers.map(renderPaperCard).join("")}
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Latest Writing</h2>
-          <button class="section-link" type="button" data-nav="posts">All posts →</button>
-        </div>
-        <div class="card-stack">
-          ${latestPosts.map(renderPostCard).join("")}
-        </div>
-      </section>
+      ${newsSection}
+      ${currentResearchSection}
+      ${selectedResearchSection}
+      ${recentWritingSection}
     </div>
   `;
 }
@@ -307,108 +376,219 @@ function renderAbout() {
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Research Interests</h2>
-        </div>
-        <div class="pill-grid">
-          ${(about.interests || []).map((item) => `<span class="interest-pill">${escapeHtml(item)}</span>`).join("")}
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Education</h2>
-        </div>
-        <div class="timeline">
-          ${(about.education || [])
-            .map(
-              (edu) => `
-            <div class="timeline-item">
-              <div class="timeline-head">
-                <span class="timeline-role">${escapeHtml(edu.degree)}</span>
-                <span class="timeline-period">${escapeHtml(edu.period)}</span>
+      ${
+        (about.interests || []).length
+          ? `<section class="section">
+              <div class="section-head"><h2 class="section-title">Research Interests</h2></div>
+              <div class="pill-grid">
+                ${about.interests.map((item) => `<span class="interest-pill">${escapeHtml(item)}</span>`).join("")}
               </div>
-              <div class="timeline-org">${escapeHtml(edu.institution)}</div>
-              <p class="timeline-desc">${escapeHtml(edu.details)}</p>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </section>
+            </section>`
+          : ""
+      }
 
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Research &amp; Experience</h2>
-        </div>
-        <div class="timeline">
-          ${(about.experience || [])
-            .map(
-              (exp) => `
-            <div class="timeline-item">
-              <div class="timeline-head">
-                <span class="timeline-role">${escapeHtml(exp.role)}</span>
-                <span class="timeline-period">${escapeHtml(exp.period)}</span>
+      ${
+        (about.education || []).length
+          ? `<section class="section">
+              <div class="section-head"><h2 class="section-title">Education</h2></div>
+              <div class="timeline">
+                ${about.education
+                  .map(
+                    (edu) => `
+                  <div class="timeline-item">
+                    <div class="timeline-head">
+                      <span class="timeline-role">${escapeHtml(edu.degree)}</span>
+                      <span class="timeline-period">${escapeHtml(edu.period)}</span>
+                    </div>
+                    <div class="timeline-org">${escapeHtml(edu.institution)}</div>
+                    <p class="timeline-desc">${escapeHtml(edu.details)}</p>
+                  </div>`
+                  )
+                  .join("")}
               </div>
-              <div class="timeline-org">${escapeHtml(exp.organization)}</div>
-              <p class="timeline-desc">${escapeHtml(exp.details)}</p>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </section>
+            </section>`
+          : ""
+      }
 
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">Selected Honors &amp; Awards</h2>
-        </div>
-        <ul class="news-list">
-          ${(about.awards || []).map((award) => `<li style="color:var(--text-secondary);font-size:0.95rem;">${escapeHtml(award)}</li>`).join("")}
-        </ul>
-      </section>
+      ${
+        (about.experience || []).length
+          ? `<section class="section">
+              <div class="section-head"><h2 class="section-title">Research &amp; Experience</h2></div>
+              <div class="timeline">
+                ${about.experience
+                  .map(
+                    (exp) => `
+                  <div class="timeline-item">
+                    <div class="timeline-head">
+                      <span class="timeline-role">${escapeHtml(exp.role)}</span>
+                      <span class="timeline-period">${escapeHtml(exp.period)}</span>
+                    </div>
+                    <div class="timeline-org">${escapeHtml(exp.organization)}</div>
+                    <p class="timeline-desc">${escapeHtml(exp.details)}</p>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </section>`
+          : ""
+      }
+
+      ${
+        (about.awards || []).length
+          ? `<section class="section">
+              <div class="section-head"><h2 class="section-title">Selected Honors &amp; Awards</h2></div>
+              <ul class="news-list">
+                ${about.awards.map((award) => `<li style="color:var(--text-secondary);font-size:0.95rem;">${escapeHtml(award)}</li>`).join("")}
+              </ul>
+            </section>`
+          : ""
+      }
     </div>
   `;
 }
 
 function renderResearch() {
-  const statuses = ["All", ...new Set(state.papers.map((p) => p.status).filter(Boolean))];
+  const allStatuses = [
+    "All",
+    ...new Set([
+      ...state.researchNotes.map((n) => n.status).filter(Boolean),
+      ...state.papers.map((p) => p.status).filter(Boolean),
+    ]),
+  ];
+
   const q = state.researchQuery.trim().toLowerCase();
-  const filtered = state.papers.filter((paper) => {
+
+  const filteredNotes = state.researchNotes.filter((note) => {
+    const matchStatus = state.researchFilter === "All" || note.status === state.researchFilter;
+    const haystack = `${note.title} ${note.summary} ${(note.tags || []).join(" ")} ${note.status}`.toLowerCase();
+    return matchStatus && (!q || haystack.includes(q));
+  });
+
+  const filteredPapers = state.papers.filter((paper) => {
     const matchStatus = state.researchFilter === "All" || paper.status === state.researchFilter;
     const haystack = `${paper.title} ${(paper.authors || []).join(" ")} ${(paper.tags || []).join(" ")} ${paper.venue}`.toLowerCase();
     return matchStatus && (!q || haystack.includes(q));
   });
 
+  const totalItems = state.researchNotes.length + state.papers.length;
+  const shownCount = filteredNotes.length + filteredPapers.length;
+
+  const currentSectionHtml = filteredNotes.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Current Research</h2>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">${filteredNotes.length}</span>
+        </div>
+        <div class="card-stack">
+          ${filteredNotes.map(renderResearchNoteCard).join("")}
+        </div>
+      </section>`
+    : "";
+
+  const selectedSectionHtml = filteredPapers.length
+    ? `
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Selected Research</h2>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">${filteredPapers.length}</span>
+        </div>
+        <div class="card-stack">
+          ${filteredPapers.map(renderPaperCard).join("")}
+        </div>
+      </section>`
+    : "";
+
   appRoot.innerHTML = `
     <div class="view-fade">
       <div class="section-head" style="margin-bottom:18px;">
         <h1 class="section-title" style="font-size:1.85rem;">Research</h1>
-        <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">${filtered.length} item${filtered.length === 1 ? "" : "s"}</span>
+        ${
+          totalItems > 0
+            ? `<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">${shownCount} item${shownCount === 1 ? "" : "s"}</span>`
+            : ""
+        }
       </div>
 
-      <div class="toolbar">
-        <div class="filter-pills">
-          ${statuses
-            .map(
-              (s) =>
-                `<button class="filter-pill ${state.researchFilter === s ? "active" : ""}" type="button" data-research-filter="${escapeHtml(s)}">${escapeHtml(s)}</button>`
-            )
-            .join("")}
-        </div>
-        <input
-          class="search-input"
-          id="research-search"
-          type="search"
-          placeholder="Filter papers or tags..."
-          value="${escapeHtml(state.researchQuery)}"
-        />
-      </div>
+      ${
+        totalItems > 0
+          ? `<div class="toolbar">
+              <div class="filter-pills">
+                ${allStatuses
+                  .map(
+                    (s) =>
+                      `<button class="filter-pill ${state.researchFilter === s ? "active" : ""}" type="button" data-research-filter="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+                  )
+                  .join("")}
+              </div>
+              <input
+                class="search-input"
+                id="research-search"
+                type="search"
+                placeholder="Filter research or tags..."
+                value="${escapeHtml(state.researchQuery)}"
+              />
+            </div>`
+          : ""
+      }
 
-      <div class="card-stack">
-        ${filtered.length ? filtered.map(renderPaperCard).join("") : `<p style="color:var(--text-muted);">No matching papers found.</p>`}
-      </div>
+      ${currentSectionHtml}
+      ${selectedSectionHtml}
+
+      ${
+        shownCount === 0
+          ? `<p style="color:var(--text-muted);">${totalItems === 0 ? "No research items published yet." : "No matching research items found."}</p>`
+          : ""
+      }
     </div>
   `;
+}
+
+async function renderSingleResearchNote(slug) {
+  const note = state.researchNotes.find((n) => n.slug === slug);
+  if (!note) {
+    renderResearch();
+    return;
+  }
+
+  appRoot.innerHTML = `<p style="color:var(--text-muted);">Loading research note...</p>`;
+  try {
+    const res = await fetch(note.file);
+    if (!res.ok) throw new Error("Failed to load Markdown file");
+    const md = await res.text();
+    const html = renderMarkdownSafe(md);
+    const chips = buildResearchNoteChips(note.links);
+    const isActive = (note.status || "").toLowerCase() === "active";
+
+    appRoot.innerHTML = `
+      <article class="view-fade">
+        <button class="article-back" type="button" data-nav="research">← Back to Research</button>
+        <header class="article-header">
+          <div class="card-meta-row">
+            <span class="badge">
+              ${isActive ? '<span class="status-dot" aria-hidden="true"></span>' : ""}
+              ${escapeHtml(note.status || "Active")}
+            </span>
+            <span>${escapeHtml(note.date)}</span>
+            <span>·</span>
+            <span>${escapeHtml(note.readTime || "")}</span>
+            ${(note.tags || []).map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <h1 class="article-title">${escapeHtml(note.title)}</h1>
+          ${chips.length ? `<div class="paper-actions" style="margin-top:14px;">${chips.join("")}</div>` : ""}
+        </header>
+        <div class="prose" id="research-prose">${html}</div>
+      </article>
+    `;
+    renderMathIn(document.getElementById("research-prose"));
+  } catch (_) {
+    appRoot.innerHTML = `
+      <div class="view-fade">
+        <button class="article-back" type="button" data-nav="research">← Back to Research</button>
+        <p style="color:var(--text-secondary);">Could not load <code>${escapeHtml(note.file)}</code>. If previewing locally, run <code>python3 -m http.server 8000</code>.</p>
+      </div>
+    `;
+  }
 }
 
 function renderPostsList() {
@@ -427,26 +607,30 @@ function renderPostsList() {
         <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">${filtered.length} post${filtered.length === 1 ? "" : "s"}</span>
       </div>
 
-      <div class="toolbar">
-        <div class="filter-pills">
-          ${tags
-            .map(
-              (t) =>
-                `<button class="filter-pill ${state.postTag === t ? "active" : ""}" type="button" data-post-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
-            )
-            .join("")}
-        </div>
-        <input
-          class="search-input"
-          id="post-search"
-          type="search"
-          placeholder="Search posts..."
-          value="${escapeHtml(state.postQuery)}"
-        />
-      </div>
+      ${
+        state.posts.length > 0
+          ? `<div class="toolbar">
+              <div class="filter-pills">
+                ${tags
+                  .map(
+                    (t) =>
+                      `<button class="filter-pill ${state.postTag === t ? "active" : ""}" type="button" data-post-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+                  )
+                  .join("")}
+              </div>
+              <input
+                class="search-input"
+                id="post-search"
+                type="search"
+                placeholder="Search posts..."
+                value="${escapeHtml(state.postQuery)}"
+              />
+            </div>`
+          : ""
+      }
 
       <div class="card-stack">
-        ${filtered.length ? filtered.map(renderPostCard).join("") : `<p style="color:var(--text-muted);">No matching posts found.</p>`}
+        ${filtered.length ? filtered.map(renderPostCard).join("") : `<p style="color:var(--text-muted);">${state.posts.length === 0 ? "No posts published yet." : "No matching posts found."}</p>`}
       </div>
     </div>
   `;
@@ -482,11 +666,11 @@ async function renderSinglePost(slug) {
       </article>
     `;
     renderMathIn(document.getElementById("post-prose"));
-  } catch (err) {
+  } catch (_) {
     appRoot.innerHTML = `
       <div class="view-fade">
         <button class="article-back" type="button" data-nav="posts">← Back to all posts</button>
-        <p style="color:var(--text-secondary);">Could not load <code>${escapeHtml(post.file)}</code>. If you opened <code>index.html</code> directly from disk, run a local server (<code>python3 -m http.server</code>) to preview Markdown files.</p>
+        <p style="color:var(--text-secondary);">Could not load <code>${escapeHtml(post.file)}</code>. If previewing locally, run <code>python3 -m http.server 8000</code>.</p>
       </div>
     `;
   }
@@ -505,8 +689,10 @@ function renderCurrentRoute() {
   updateNavActive();
   if (state.activeTab === "home") renderHome();
   else if (state.activeTab === "about") renderAbout();
-  else if (state.activeTab === "research") renderResearch();
-  else if (state.activeTab === "posts") {
+  else if (state.activeTab === "research") {
+    if (state.activeResearchSlug) renderSingleResearchNote(state.activeResearchSlug);
+    else renderResearch();
+  } else if (state.activeTab === "posts") {
     if (state.activePostSlug) renderSinglePost(state.activePostSlug);
     else renderPostsList();
   }
@@ -514,15 +700,22 @@ function renderCurrentRoute() {
 
 function syncRouteFromHash() {
   const hash = (window.location.hash || "#home").replace(/^#/, "");
-  if (hash.startsWith("post/")) {
+  if (hash.startsWith("research/")) {
+    state.activeTab = "research";
+    state.activeResearchSlug = decodeURIComponent(hash.slice(9));
+    state.activePostSlug = null;
+  } else if (hash.startsWith("post/")) {
     state.activeTab = "posts";
     state.activePostSlug = decodeURIComponent(hash.slice(5));
+    state.activeResearchSlug = null;
   } else if (["home", "about", "research", "posts"].includes(hash)) {
     state.activeTab = hash;
     state.activePostSlug = null;
+    state.activeResearchSlug = null;
   } else {
     state.activeTab = "home";
     state.activePostSlug = null;
+    state.activeResearchSlug = null;
   }
   renderCurrentRoute();
 }
@@ -579,6 +772,12 @@ function bindEvents() {
       return;
     }
 
+    const researchCard = e.target.closest("[data-open-research]");
+    if (researchCard && !e.target.closest("a")) {
+      navigateTo(`#research/${encodeURIComponent(researchCard.dataset.openResearch)}`);
+      return;
+    }
+
     const postCard = e.target.closest("[data-open-post]");
     if (postCard) {
       navigateTo(`#post/${encodeURIComponent(postCard.dataset.openPost)}`);
@@ -611,30 +810,46 @@ function bindEvents() {
 /* --------------------------------------------------------------------------
    Bootstrap
    -------------------------------------------------------------------------- */
+async function fetchJsonOrEmpty(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (_) {
+    return [];
+  }
+}
+
 async function init() {
   initThemeToggle();
   bindEvents();
 
   try {
-    const [profileRes, papersRes, postsRes] = await Promise.all([
-      fetch("data/profile.json"),
-      fetch("data/research.json"),
-      fetch("posts/index.json"),
-    ]);
+    const profileRes = await fetch("data/profile.json");
+    if (!profileRes.ok) throw new Error("Missing profile.json");
     state.profile = await profileRes.json();
-    state.papers = await papersRes.json();
-    state.posts = await postsRes.json();
+
+    const [researchNotes, papers, posts] = await Promise.all([
+      fetchJsonOrEmpty("research/index.json"),
+      fetchJsonOrEmpty("data/research.json"),
+      fetchJsonOrEmpty("posts/index.json"),
+    ]);
+
+    state.researchNotes = researchNotes;
+    state.papers = papers;
+    state.posts = posts;
 
     document.title = `${state.profile.name} — Applied Math & AI/ML Research`;
     document.getElementById("brand-name").textContent = state.profile.name;
     document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${state.profile.name}`;
 
     syncRouteFromHash();
-  } catch (err) {
+  } catch (_) {
     appRoot.innerHTML = `
       <div class="card">
         <h2 class="paper-title">Local Preview Tip</h2>
-        <p class="paper-tldr">Browsers block loading local JSON/Markdown files via <code>file://</code>. To preview locally on your computer, run <code>python3 -m http.server 8000</code> in this folder and open <code>http://localhost:8000</code>. On GitHub Pages (<code>username.github.io</code>), everything loads automatically.</p>
+        <p class="paper-tldr">Browsers block loading local JSON/Markdown files via <code>file://</code>. Run <code>python3 -m http.server 8000</code> in this folder and open <code>http://localhost:8000</code>. On GitHub Pages, everything loads automatically.</p>
       </div>
     `;
   }

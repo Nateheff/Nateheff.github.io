@@ -12,5 +12,16 @@
       "Recurrent LLM"
     ],
     "summary": "Exploring how early predictive uncertainty relates to token settling across 64 recurrent loops on GSM8K."
+  },
+  {
+    "slug": "How to find novel research directions in an extremely crowded ML landscape.",
+    "file": "posts/How to find novel research directions in an extremely crowded ML landscape..md",
+    "title": "How To Find Novel Research Directions In An Extremely Crowded Ml Landscape.",
+    "date": "2026-01-01",
+    "readTime": "5 min read",
+    "tags": [
+      "Notes"
+    ],
+    "summary": "\"Inspiration does exist, but it must find you working.\" — Pablo Picasso\n# Has every question already been asked?"
   }
 ]

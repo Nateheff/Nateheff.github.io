@@ -7,7 +7,7 @@ If you've recently used ChatGPT or another LLM to help validate or smooth out a 
 
 ## "Gabriel's Horn" of Modern AI Research
 
-![](assets/posts/crowded-research/Gabriels_horn.webp)
+![Photo Credit: Tamas Gorbe](assets/posts/crowded-research/gabriels_horn.jpg)
 
 *Gabriel's Horn has finite volume, and infinite surface area.*
 
@@ -32,8 +32,7 @@ Honestly, I don't know, but I can tell you what I'm doing and why; and hopefully
 
 ### Just Start Painting
 
-![](assets/posts/crowded-research/sistine.avif)
-*Photo Credit: History.com*
+![Photo Credit: History.com](assets/posts/crowded-research/sistine.png)
 I know that sounds overly simplified and honestly useless, but I want you to answer a few questions for me:
 1. What were you doing when you started researching?
 2. What do you love about it?

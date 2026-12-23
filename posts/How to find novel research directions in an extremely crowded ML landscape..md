@@ -1,4 +1,4 @@
-**"Inspiration does exist, but it must find you working."** — Pablo Picasso
+*"Inspiration does exist, but it must find you working."* — Pablo Picasso
 # Has every question already been asked?
 
 No, but it can certainly feel that way. 
@@ -7,7 +7,7 @@ If you've recently used ChatGPT or another LLM to help validate or smooth out a 
 
 ## "Gabriel's Horn" of Modern AI Research
 
-![Photo Credit: Tamas Gorbe](https://nateheff.github.io/assets/posts/crowded-research/gabiels_horn.jpg)
+![Photo Credit: Tamas Gorbe](https://nateheff.github.io/assets/posts/crowded-research/gabriels_horn.jpg)
 
 *Gabriel's Horn has finite volume, and infinite surface area.*
 

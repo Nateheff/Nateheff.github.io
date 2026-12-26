@@ -22,3 +22,26 @@ $$
 ## Embedding Figures & Interactive Reports
 
 Add `project: "https://..."` or `code: "https://..."` in the frontmatter above to automatically display **Interactive Report ↗** and **Code ↗** buttons on both the Current Research card and the top of this page.
+
+## Example JSON input
+
+{
+    "slug": "2026-12-sample-current-research",
+    "file": "research/2026-12-sample-current-research.md",
+    "title": "[Sample Current Research] Mechanistic Convergence in Recurrent Transformers",
+    "date": "2026-12-17",
+    "readTime": "1 min read",
+    "tags": [
+      "Interpretability",
+      "Recurrence"
+    ],
+    "summary": "A template current-research write-up supporting full Markdown, KaTeX equations, embedded plots, and optional links to interactive reports or code.",
+    "status": "Active",
+    "featured": true,
+    "links": {
+      "project": "",
+      "code": "",
+      "arxiv": "",
+      "pdf": ""
+    }
+  },
